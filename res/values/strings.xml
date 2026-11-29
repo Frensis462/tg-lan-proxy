@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TG LAN Proxy</string>
+    <string name="app_version" translatable="false">1.1</string>
+    <string name="repo_url" translatable="false">https://github.com/Frensis462/tg-lan-proxy</string>
+
+    <!-- Предзаполнение полей. Пусто в публичной сборке. -->
+    <string name="prefill_server" translatable="false"></string>
+    <string name="prefill_port" translatable="false"></string>
+    <string name="prefill_secret" translatable="false"></string>
+
+    <string name="subtitle">Подключение Telegram к MTProto-прокси\nна компьютере в локальной сети</string>
+
+    <string name="warning_localhost">Внимание: адрес 127.0.0.1 (localhost) работает только на самом ПК. С телефона укажите IP компьютера из команды ipconfig — как его найти, смотрите инструкцию ниже.</string>
+
+    <string name="card_settings_title">Настройки подключения</string>
+    <string name="label_server">Сервер (IP компьютера)</string>
+    <string name="hint_server">например, 192.168.1.50</string>
+    <string name="label_port">Порт</string>
+    <string name="hint_port">1080</string>
+    <string name="label_secret">Secret (секрет прокси)</string>
+    <string name="hint_secret">hex-символы 0-9, a-f, обычно 32 знака</string>
+
+    <string name="btn_check">Проверить доступность</string>
+    <string name="btn_connect">Подключить Telegram</string>
+    <string name="btn_qr">Показать QR-код</string>
+    <string name="btn_copy">Скопировать ссылку</string>
+
+    <string name="status_checking">Проверяем…</string>
+    <string name="status_ok_fmt">Прокси доступен: соединение установлено за %d мс</string>
+    <string name="status_fail">Не удалось подключиться. Проверьте: IP и порт, шаги 2–3 инструкции (адрес слушания и брандмауэр), запущен ли прокси на ПК.</string>
+
+    <string name="card_instr_title">Инструкция: настройка ПК</string>
+    <string name="btn_show">Показать</string>
+    <string name="btn_hide">Скрыть</string>
+
+    <string name="qr_dialog_title">QR-код для Telegram</string>
+    <string name="qr_dialog_hint">В Telegram: Настройки → Данные и память → Настройки прокси → Добавить прокси → значок сканера QR.</string>
+
+    <string name="toast_copied">Ссылка tg://proxy скопирована в буфер обмена</string>
+    <string name="toast_no_telegram">Telegram не найден на этом устройстве</string>
+    <string name="toast_empty_server">Укажите адрес сервера — IP компьютера из ipconfig</string>
+    <string name="toast_bad_port">Порт должен быть числом от 1 до 65535</string>
+    <string name="toast_empty_secret">Укажите secret прокси — из ссылки tg://proxy или QR-кода на ПК</string>
+    <string name="toast_bad_secret">Secret состоит из hex-символов (0-9, a-f), обычно 32 и более. Проверьте ввод.</string>
+    <string name="toast_checking">Проверяем доступность прокси…</string>
+
+    <string name="footer">TG LAN Proxy v%1$s · Исходники: github.com/Frensis462/tg-lan-proxy</string>
+
+    <string name="instr_html">&lt;b&gt;Шаг 1. Узнайте IP компьютера&lt;/b&gt;&lt;br/&gt;На ПК откройте PowerShell и выполните:&lt;br/&gt;&lt;tt&gt;ipconfig&lt;/tt&gt;&lt;br/&gt;Найдите раздел адаптера &lt;b&gt;Ethernet&lt;/b&gt; и строку &lt;b&gt;IPv4-адрес&lt;/b&gt; — например, &lt;tt&gt;192.168.1.50&lt;/tt&gt;. Это и есть адрес сервера для приложения.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Шаг 2. Проверьте, на каком адресе работает прокси&lt;/b&gt;&lt;br/&gt;&lt;tt&gt;netstat -ano | findstr :1080&lt;/tt&gt;&lt;br/&gt;Возможные результаты:&lt;br/&gt;• &lt;tt&gt;0.0.0.0:1080 LISTENING&lt;/tt&gt; — прокси принимает подключения из сети, отлично. Переходите к шагу 3.&lt;br/&gt;• &lt;tt&gt;127.0.0.1:1080 LISTENING&lt;/tt&gt; — прокси работает только на самом ПК (самый частый случай). Выберите один из двух путей:&lt;br/&gt;&lt;b&gt;Вариант А.&lt;/b&gt; Перенастроить прокси на слушание &lt;tt&gt;0.0.0.0&lt;/tt&gt; в настройках программы-прокси (если это Docker — публиковать порт как &lt;tt&gt;-p 1080:1080&lt;/tt&gt;, без префикса 127.0.0.1).&lt;br/&gt;&lt;b&gt;Вариант Б.&lt;/b&gt; Перенаправить порт средствами Windows. В PowerShell &lt;b&gt;от имени администратора&lt;/b&gt; (замените IP на ваш из шага 1):&lt;br/&gt;&lt;tt&gt;Set-Service iphlpsvc -StartupType Automatic&lt;/tt&gt;&lt;br/&gt;&lt;tt&gt;Start-Service iphlpsvc&lt;/tt&gt;&lt;br/&gt;&lt;tt&gt;netsh interface portproxy add v4tov4 listenaddress=192.168.1.50 listenport=1080 connectaddress=127.0.0.1 connectport=1080&lt;/tt&gt;&lt;br/&gt;Проверка правила: &lt;tt&gt;netsh interface portproxy show all&lt;/tt&gt;. Правило сохраняется после перезагрузки; если DHCP сменит IP компьютера — правило нужно пересоздать с новым адресом.&lt;br/&gt;• Пустой вывод — прокси не запущен. Сначала запустите его на ПК.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Шаг 3. Откройте порт в брандмауэре Windows&lt;/b&gt;&lt;br/&gt;В PowerShell &lt;b&gt;от имени администратора&lt;/b&gt;:&lt;br/&gt;&lt;tt&gt;netsh advfirewall firewall add rule name=\"MTProxy LAN\" dir=in action=allow protocol=TCP localport=1080&lt;/tt&gt;&lt;br/&gt;&lt;font color=\"#FFB02E\"&gt;Важно: имя правила с пробелом обязательно в кавычках.&lt;/font&gt; Без кавычек netsh вернёт ошибку «Указано недопустимое значение» — как в PowerShell, так и в cmd.&lt;br/&gt;Альтернатива тем же PowerShell:&lt;br/&gt;&lt;tt&gt;New-NetFirewallRule -DisplayName \"MTProxy LAN\" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 1080&lt;/tt&gt;&lt;br/&gt;Ответ &lt;tt&gt;ОК.&lt;/tt&gt; означает, что правило создано.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Шаг 4. Проверьте с компьютера&lt;/b&gt;&lt;br/&gt;&lt;tt&gt;Test-NetConnection 192.168.1.50 -Port 1080&lt;/tt&gt;&lt;br/&gt;Должно быть: &lt;tt&gt;TcpTestSucceeded : True&lt;/tt&gt;.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Шаг 5. Подключитесь с телефона&lt;/b&gt;&lt;br/&gt;1. В этом приложении заполните поля: сервер — IP из шага 1, порт — 1080, secret — секрет вашего прокси (параметр secret в ссылке tg://proxy… или в QR-коде с ПК).&lt;br/&gt;2. Нажмите «Проверить доступность» — должно появиться «Прокси доступен».&lt;br/&gt;3. Нажмите «Подключить Telegram» и подтвердите включение прокси.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Если не подключается&lt;/b&gt;&lt;br/&gt;• Телефон в гостевой Wi-Fi сети либо на роутере включена изоляция клиентов (AP isolation / Guest network) — устройства не видят друг друга, отключите изоляцию или подключитесь к основной сети.&lt;br/&gt;• Неверный secret — Telegram бесконечно показывает «подключение…».&lt;br/&gt;• IP компьютера изменился (DHCP) — обновите его в приложении и в правиле portproxy (шаг 2). Для стабильности закрепите статический IP за ПК в настройках роутера.&lt;br/&gt;• Удалить задвоенные правила брандмауэра: &lt;tt&gt;Remove-NetFirewallRule -DisplayName \"MTProxy LAN\"&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;Все команды шагов 1–4 выполняются на ПК. Подробная версия инструкции с пояснениями — в README проекта на GitHub.</string>
+</resources>

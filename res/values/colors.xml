@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Telegram dark palette -->
+    <color name="bg_main">#17212B</color>
+    <color name="bg_statusbar">#0E1621</color>
+    <color name="bg_card">#232E3A</color>
+    <color name="bg_input">#0E1621</color>
+    <color name="stroke_input">#324353</color>
+    <color name="accent">#2AABEE</color>
+    <color name="accent_dark">#2295CC</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#8E9BA8</color>
+    <color name="text_hint">#5E6E7E</color>
+    <color name="warning">#FFB02E</color>
+    <color name="warning_bg">#32261A</color>
+    <color name="warning_stroke">#7A5A1E</color>
+    <color name="status_ok">#6AC579</color>
+    <color name="status_err">#E0605A</color>
+    <color name="btn_ghost_bg">#1B2C3A</color>
+    <color name="btn_ghost_stroke">#33506A</color>
+    <color name="cmd_text">#7EC8E9</color>
+</resources>
